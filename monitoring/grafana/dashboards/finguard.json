@@ -1,0 +1,54 @@
+{
+  "title": "FinGuard AI — Monitoring & Drift",
+  "uid": "finguard-overview",
+  "timezone": "browser",
+  "schemaVersion": 39,
+  "refresh": "5s",
+  "panels": [
+    {
+      "id": 1,
+      "type": "stat",
+      "title": "Total Transactions Scored",
+      "gridPos": { "h": 4, "w": 6, "x": 0, "y": 0 },
+      "targets": [{ "expr": "finguard_requests_total", "refId": "A" }]
+    },
+    {
+      "id": 2,
+      "type": "stat",
+      "title": "Total Alerts Raised",
+      "gridPos": { "h": 4, "w": 6, "x": 6, "y": 0 },
+      "targets": [{ "expr": "finguard_alerts_total", "refId": "A" }]
+    },
+    {
+      "id": 3,
+      "type": "stat",
+      "title": "Mean Live Fraud Probability",
+      "gridPos": { "h": 4, "w": 6, "x": 12, "y": 0 },
+      "targets": [{ "expr": "finguard_avg_fraud_prob", "refId": "A" }]
+    },
+    {
+      "id": 4,
+      "type": "timeseries",
+      "title": "Scoring Throughput (tx/sec)",
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 4 },
+      "targets": [{ "expr": "rate(finguard_requests_total[30s])", "legendFormat": "tx/s", "refId": "A" }]
+    },
+    {
+      "id": 5,
+      "type": "timeseries",
+      "title": "Scoring Latency p50 / p95 (ms)",
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 4 },
+      "targets": [
+        { "expr": "histogram_quantile(0.50, sum(rate(finguard_score_latency_ms_bucket[1m])) by (le))", "legendFormat": "p50", "refId": "A" },
+        { "expr": "histogram_quantile(0.95, sum(rate(finguard_score_latency_ms_bucket[1m])) by (le))", "legendFormat": "p95", "refId": "B" }
+      ]
+    },
+    {
+      "id": 6,
+      "type": "barchart",
+      "title": "Feature & Score PSI Drift (Train vs Test)",
+      "gridPos": { "h": 9, "w": 24, "x": 0, "y": 12 },
+      "targets": [{ "expr": "finguard_feature_drift_psi{split=\"test\"}", "legendFormat": "{{feature}}", "refId": "A" }]
+    }
+  ]
+}

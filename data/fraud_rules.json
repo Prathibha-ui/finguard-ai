@@ -1,0 +1,62 @@
+[
+  {
+    "rule_id": "RULE-001",
+    "title": "High Short-Term Velocity Burst",
+    "category": "velocity",
+    "text": "If a card proxy shows 3 or more transactions in the past 1 hour (tx_count_1h >= 3) alongside rising fraud probability, treat it as a potential card-testing or automated drain burst. Check whether amounts are small repeated probes or escalating purchases."
+  },
+  {
+    "rule_id": "RULE-002",
+    "title": "Sudden Spend Spike vs. Prior Average",
+    "category": "amount",
+    "text": "When the current TransactionAmt is more than 3x the proxy's prior average amount (amt_ratio_to_prev_mean > 3.0), fraud risk increases substantially. Compare the absolute dollar difference against prior history to distinguish genuine large purchases from takeover spikes."
+  },
+  {
+    "rule_id": "RULE-003",
+    "title": "Card Proxy False-Merge Caution",
+    "category": "data_quality",
+    "text": "Because IEEE-CIS has no customer ID, card_proxy (card1 + addr1) can merge multiple real customers sharing a popular bank BIN and billing area. Very high 24-hour counts (e.g., > 50 transactions) on a low-risk score often reflect a shared proxy rather than a single compromised user."
+  },
+  {
+    "rule_id": "RULE-004",
+    "title": "Cold-Start Transaction Caution",
+    "category": "history",
+    "text": "When tx_count_prior is 0, there is no historical baseline for this card proxy. Do not treat lack of history as proof of fraud by itself; weigh the model score, transaction amount, identity presence, and SHAP drivers more heavily."
+  },
+  {
+    "rule_id": "RULE-005",
+    "title": "Email Domain Mismatch",
+    "category": "identity",
+    "text": "When both purchaser (P_emaildomain) and recipient (R_emaildomain) emails are present and do not match (email_domain_match == 0), risk is mildly elevated for digital goods or gift cards. Always corroborate with velocity and amount signals."
+  },
+  {
+    "rule_id": "RULE-006",
+    "title": "Missing Identity Metadata on High-Value Charge",
+    "category": "identity",
+    "text": "Identity/device attributes (id_*) are missing for roughly 75% of transactions in this dataset. Missing identity alone is normal, but combined with a high amount (>= $250) and high model score (>= 0.60), it supports flagging the case as fraud."
+  },
+  {
+    "rule_id": "RULE-007",
+    "title": "Anonymised SHAP Feature Discipline",
+    "category": "explainability",
+    "text": "Many top XGBoost drivers (V*, C*, D*, M*, card*, addr*, id_*) are anonymised IEEE-CIS features whose exact business meaning is undisclosed. Never invent meanings for them in case notes; explicitly state they are anonymised model signals."
+  },
+  {
+    "rule_id": "RULE-008",
+    "title": "Borderline Threshold Calibration (0.34)",
+    "category": "policy",
+    "text": "The locked XGBoost threshold of 0.34 was chosen for a 20:1 cost ratio ($200 missed fraud vs. $10 false alarm). For borderline scores between 0.30 and 0.50, carefully weigh interpretable evidence: classify as legitimate if history looks stable, amount is low, and risk is driven only by weak/anonymised signals."
+  },
+  {
+    "rule_id": "RULE-009",
+    "title": "High-Confidence Model Score Override Rule",
+    "category": "policy",
+    "text": "If XGBoost fraud_prob >= 0.80 and multiple SHAP features push strongly toward fraud, classify as fraud unless prior history provides compelling contradictory evidence of normal repeat behavior at a similar amount."
+  },
+  {
+    "rule_id": "RULE-010",
+    "title": "Small Repeat Purchase Pattern",
+    "category": "legitimate_pattern",
+    "text": "Low-value transactions (under $50) from a proxy with established prior history, normal spacing between purchases, and a fraud_prob below 0.34 are generally consistent with routine legitimate spending."
+  }
+]

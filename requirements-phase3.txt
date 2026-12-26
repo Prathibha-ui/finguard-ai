@@ -1,0 +1,3 @@
+# Phase 3: Investigator Agent (strictly approved stack)
+google-genai
+chromadb

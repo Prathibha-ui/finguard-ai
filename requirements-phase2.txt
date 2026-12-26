@@ -1,0 +1,12 @@
+# Phase 2 container dependencies (strictly approved stack)
+numpy
+pandas
+scikit-learn
+xgboost
+shap
+fastapi
+uvicorn
+httpx
+kafka-python
+psycopg2-binary
+streamlit

@@ -1,0 +1,7 @@
+# Phase 1: Core ML (strictly approved stack)
+pandas
+numpy
+scikit-learn
+xgboost
+shap
+pytest

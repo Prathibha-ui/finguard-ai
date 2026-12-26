@@ -1,0 +1,22 @@
+# Raw Kaggle data (never commit)
+data/raw/
+*.csv
+
+# Saved model artifacts and outputs
+artifacts/
+*.pkl
+*.joblib
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+.env
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
